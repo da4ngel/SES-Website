@@ -12,6 +12,7 @@ import { ease, spring } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
+import { site } from "@/content/site";
 
 type Values = Record<string, string | boolean>;
 
@@ -33,27 +34,30 @@ const noopSubscribe = () => () => {};
 
 const HONEYPOT_FIELD = "website";
 
+const FORM_LABELS: Record<FormSchema["id"], string> = {
+  contact: "Contact / Book a call",
+  pilot: "Pilot program",
+  "ses-pro": "SES Pro (contractor)",
+};
+
 /**
- * ============================================================================
- * TODO(backend): this is a stub. No submission currently reaches anywhere.
- * Wire this to a real form service, CRM or API before launch. `formId` tells
- * the backend which form this is (contact / pilot / ses-pro). Example:
- *
- *   const res = await fetch(process.env.NEXT_PUBLIC_FORM_ENDPOINT!, {
- *     method: "POST",
- *     headers: { "Content-Type": "application/json" },
- *     body: JSON.stringify({ formId, ...values }),
- *   });
- *   if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
- * ============================================================================
+ * Sends a lead to Formspree (endpoint in content/site.ts). One Formspree form receives all
+ * three site forms; `form` and the email subject say which one it came from, and `_replyto`
+ * lets the team reply straight to the visitor from their inbox.
  */
-async function submitLead(formId: string, values: Values): Promise<void> {
-  void formId;
-  void values;
-  if (process.env.NODE_ENV !== "production") {
-    console.warn("[Form] submitLead is a stub — no backend is configured. See the TODO(backend) comment above submitLead().");
-  }
-  await new Promise((r) => setTimeout(r, 600));
+async function submitLead(formId: FormSchema["id"], values: Values): Promise<void> {
+  const res = await fetch(site.formEndpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      form: FORM_LABELS[formId],
+      _subject: `New website lead: ${FORM_LABELS[formId]}`,
+      _replyto: values.email,
+      page: window.location.href,
+      ...values,
+    }),
+  });
+  if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
 }
 
 /**

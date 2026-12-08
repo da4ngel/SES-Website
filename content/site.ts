@@ -11,7 +11,11 @@ export const site = {
   description:
     "Smart HVAC energy management for multi-site businesses. Save up to 30% on energy and catch failures before they happen.",
 
-  portalUrl: "https://dashboard.saveenergysystems.com",
+  /** "Log in" target (nav, footer, contact page). Confirmed by the SES team on 2026-12-08. */
+  portalUrl: "https://ai.saveenergysystems.com/",
+
+  /** Formspree endpoint that receives every lead form (contact / pilot / ses-pro). Public by design. */
+  formEndpoint: "https://formspree.io/f/xzegzkpj",
 
   phone: { display: "(617) 564-4800", href: "tel:+16175644800", salesExt: "2" },
   email: {

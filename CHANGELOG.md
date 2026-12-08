@@ -45,6 +45,18 @@ Run locally: `npm run dev` → http://localhost:3000 · Static build: `npm run b
 
 ---
 
+## 2026-12-08 · Forms go live (Formspree) + new Log in URL
+
+- **Forms:** `submitLead` now POSTs JSON to Formspree (`site.formEndpoint`, `https://formspree.io/f/xzegzkpj`). One
+  Formspree form receives all three site forms; each email's subject and a `form` field say which one
+  (Contact / Pilot / SES Pro), `_replyto` is the visitor's email, and `page` is the URL it was sent from. Honeypot,
+  validation, the network-error toast and the GA `generate_lead` event are unchanged.
+- **Log in:** nav, footer and contact page now go to https://ai.saveenergysystems.com/ (was dashboard.saveenergysystems.com).
+- **Privacy:** the sub-processors section now names Formspree instead of "not yet finalized".
+- **Files:** `content/site.ts` (`portalUrl`, `formEndpoint`), `components/forms/Form.tsx`, `app/privacy/page.tsx`.
+
+---
+
 ## 2026-12-08 · Jax named as the platform
 
 - **What:** the homepage platform section is now "Jax by SES" with the Jax app icon, and the subhead names Jax as the
@@ -52,8 +64,6 @@ Run locally: `npm run dev` → http://localhost:3000 · Static build: `npm run b
   Jax portal itself shows (jax.saveenergysystems.com, which uses the Jax icon); no internal architecture details.
 - **Files:** `content/home.ts` (`platformPeek`), `components/home/PlatformPeek.tsx`, `content/technology.ts`,
   `public/images/jax-icon.webp` (new).
-- **Still open:** whether the "Log in" link should move from dashboard.saveenergysystems.com to jax.saveenergysystems.com
-  (`content/site.ts`, `portalUrl`). Both are live today.
 
 ---
 
@@ -356,7 +366,6 @@ and there was no scroll-linked opacity fade anywhere in the codebase (`Reveal.ts
 - [ ] Alan Buell's title, and whether the "international fitness franchise" can be named.
 - [ ] Bed Bath & Beyond on the client list: keep or drop?
 - [ ] Response times in form success messages ("one business day"): confirm.
-- [ ] **Forms backend:** replace `submitLead` in `components/forms/Form.tsx` (form id is sent: `contact` / `pilot` / `ses-pro`) — see the TODO(backend) comment there.
 - [ ] **GA4 Measurement ID:** set `NEXT_PUBLIC_GA_MEASUREMENT_ID` at build time (see `app/layout.tsx`, `lib/analytics.ts`). The consent banner already ships with it.
 - [ ] Real client + partner logo SVGs, case-study photos (one per client), a DLC product photo (see `public/images/README.md`). General site photos are done (`content/photos.ts`).
 - [ ] **Legal review** of `app/privacy/page.tsx`, `app/terms/page.tsx`, `app/cookies/page.tsx`, `app/accessibility/page.tsx` before launch — each has inline TODO comments for facts that need confirming (retention period, named sub-processors, governing-law jurisdiction).
