@@ -17,11 +17,11 @@ const sections = [
     body: "One item: your light/dark theme preference, in your browser's local storage. This is not technically a cookie — it isn't sent to our servers with each request — but we're listing it here for completeness. It's set the moment you use the theme toggle and stays until you clear your browser's site data.",
   },
   {
-    // TODO: this section describes what will be true once NEXT_PUBLIC_GA_MEASUREMENT_ID is
-    // set (see app/layout.tsx). A cookie-consent banner should ship in the same change that
-    // turns analytics on for real — the copy below already commits to that.
-    title: "Once analytics is enabled",
-    body: "When Google Analytics (GA4) is turned on, it sets cookies to distinguish visitors and measure how the site is used (which pages are viewed, whether a form was submitted). At that point, this site will also add a consent mechanism before those cookies are set, as required for tracking cookies.",
+    // Accurate once NEXT_PUBLIC_GA_MEASUREMENT_ID is set: the consent banner
+    // (components/layout/CookieConsent.tsx) ships with analytics and GA runs in
+    // Consent Mode with analytics storage denied until the visitor allows it.
+    title: "Analytics, only if you allow it",
+    body: "When Google Analytics (GA4) is turned on, it can set cookies to distinguish visitors and measure how the site is used (which pages are viewed, whether a form was submitted). A banner asks first, and no analytics cookie is set unless you choose Allow. Your choice is saved in your browser's local storage; clear this site's data to be asked again.",
   },
   {
     title: "No advertising or third-party tracking cookies",

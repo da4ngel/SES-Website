@@ -357,7 +357,12 @@ function Field({
 function ErrorText({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="text-caption mt-2 flex items-center gap-1.5 text-danger">
+    // Fades in from 4px above instead of popping (find-animation-opportunities: preventing a
+    // jarring change). @starting-style, no JS; 150ms ease-out. Reduced motion keeps the fade only.
+    <p
+      id={id}
+      className="text-caption mt-2 flex items-center gap-1.5 text-danger transition-[opacity,translate] duration-150 ease-out starting:-translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0"
+    >
       <AlertCircle className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       {message}
     </p>

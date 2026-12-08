@@ -8,6 +8,8 @@ import { Providers } from "@/components/layout/Providers";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "sonner";
+import { CookieConsent } from "@/components/layout/CookieConsent";
+import { gaInitScript } from "@/lib/analytics";
 
 // Set at build time (.env.local or the host's build environment). Unset means
 // nothing analytics-related ships at all — no script tag, no request, nothing.
@@ -61,6 +63,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          {/* Consent is only needed when analytics exists to consent to. */}
+          {GA_MEASUREMENT_ID && <CookieConsent />}
         </Providers>
         {/* One Toaster for the whole site. Used sparingly: "Email copied" and form network errors. */}
         <Toaster
@@ -82,10 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
             <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${GA_MEASUREMENT_ID}');`}
+              {gaInitScript(GA_MEASUREMENT_ID)}
             </Script>
           </>
         )}

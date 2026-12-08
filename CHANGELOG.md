@@ -45,6 +45,31 @@ Run locally: `npm run dev` → http://localhost:3000 · Static build: `npm run b
 
 ---
 
+## 2026-12-08 · Official slogan, cookie consent, form error motion
+
+### [Brand] Hero uses the official SES line
+- **What:** Hero eyebrow is now "AI-driven energy and facility management" and the headline is "Be smart, take control."
+  (was "Save Energy Systems" / "Your HVAC, thinking ahead."). Both match the hero on saveenergysystems.com.
+- **Files:** `content/home.ts` (`hero`).
+
+### [Analytics] Cookie consent banner + Google Consent Mode v2
+- **What:** New bottom banner (Allow / Decline) that only renders when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set.
+  The GA init now defaults all storage to `denied` and only grants `analytics_storage` after the visitor allows it
+  (restored on later visits from `localStorage["cookie-consent"]`). Ad storage is never granted.
+- **Motion (animate skill):** first-visit only; 240ms strong ease-out, rises 16px and leaves the same way;
+  reduced motion keeps the fade only (via `MotionConfig`).
+- **Files:** `components/layout/CookieConsent.tsx` (new), `lib/analytics.ts` (`gaInitScript`, `setAnalyticsConsent`),
+  `app/layout.tsx`, `app/cookies/page.tsx` (copy now describes the banner instead of promising one).
+- **Still open:** a real GA4 ID.
+
+### [Motion] Form error messages fade in
+- **What:** Inline field errors now fade in from 4px above (150ms, `@starting-style`, no JS) instead of popping in.
+  Found with find-animation-opportunities; everything else on the home, nav, menu and form surfaces already had
+  appropriate motion from earlier passes.
+- **Files:** `components/forms/Form.tsx` (`ErrorText`).
+
+---
+
 ## 2026-09-23 · SEO fixes (structured data + a real 301 redirect)
 
 A third round of review, this time SEO-specific. Two of the four items were real and current; the other two
@@ -293,7 +318,8 @@ and there was no scroll-linked opacity fade anywhere in the codebase (`Reveal.ts
 - [ ] Bed Bath & Beyond on the client list: keep or drop?
 - [ ] Response times in form success messages ("one business day"): confirm.
 - [ ] **Forms backend:** replace `submitLead` in `components/forms/Form.tsx` (form id is sent: `contact` / `pilot` / `ses-pro`) — see the TODO(backend) comment there.
-- [ ] **GA4 Measurement ID:** set `NEXT_PUBLIC_GA_MEASUREMENT_ID` at build time (see `app/layout.tsx`, `lib/analytics.ts`). A cookie-consent banner should ship in the same change (`app/cookies/page.tsx` already commits to this).
+- [ ] **GA4 Measurement ID:** set `NEXT_PUBLIC_GA_MEASUREMENT_ID` at build time (see `app/layout.tsx`, `lib/analytics.ts`). The consent banner already ships with it.
+- [ ] **Jax:** product brand mentioned by the team but not found on saveenergysystems.com or in this repo. Needs facts before it appears anywhere.
 - [ ] Real client + partner logo SVGs, case-study photos, a DLC product photo (see `public/images/README.md`).
 - [ ] **Legal review** of `app/privacy/page.tsx`, `app/terms/page.tsx`, `app/cookies/page.tsx`, `app/accessibility/page.tsx` before launch — each has inline TODO comments for facts that need confirming (retention period, named sub-processors, governing-law jurisdiction).
 - [ ] **Content depth** (from the 2026-09-23 audit, not fabricated — needs real facts/copy):
