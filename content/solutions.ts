@@ -1,3 +1,4 @@
+import type { PhotoName } from "./photos";
 /**
  * The 7 solutions. One entry = one card on the homepage bento,
  * one row on /solutions, and one page at /solutions/[slug].
@@ -49,11 +50,14 @@ type Solution = {
   download?: { label: string; href: string };
   /** Related case study slug (content/caseStudies.ts) */
   caseStudy?: string;
+  /** Photo under the page hero (content/photos.ts) */
+  photo?: PhotoName;
 };
 
 export const solutions: Solution[] = [
   {
     slug: "fault-detection",
+    photo: "rooftop-technician",
     icon: "scan",
     title: "Fault Detection & Diagnostics",
     line: "AI spots problems months before they become failures.",
@@ -117,6 +121,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "hvac-savings",
+    photo: "rooftop-units",
     icon: "savings",
     title: "HVAC Savings",
     line: "Cut energy costs without replacing equipment.",
@@ -145,6 +150,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "smartpm",
+    photo: "rtu-service",
     icon: "wrench",
     title: "SmartPM",
     product: "SmartPM™",
@@ -187,6 +193,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "remote-facility-management",
+    photo: "portal-desk",
     icon: "remote",
     title: "Remote Facility Management",
     product: "SES Virtual FM",
@@ -216,6 +223,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "sensors-metering",
+    photo: "panel-phone",
     icon: "gauge",
     title: "Sensors & Metering",
     line: "Know exactly where every kilowatt goes.",
@@ -243,6 +251,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "indoor-air-quality",
+    photo: "retail-sensor",
     icon: "wind",
     title: "Indoor Air Quality",
     product: "SESAirQ",
@@ -270,6 +279,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "occupancy-comfort",
+    photo: "thermostats",
     icon: "users",
     title: "Occupancy-Based Comfort",
     product: "SES SetPoint IQ",

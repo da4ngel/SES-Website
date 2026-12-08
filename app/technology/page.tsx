@@ -17,7 +17,7 @@ export default function TechnologyPage() {
   const t = techOverview;
   return (
     <>
-      <PageHero eyebrow={t.eyebrow} title={t.headline} subhead={t.subhead}>
+      <PageHero eyebrow={t.eyebrow} title={t.headline} subhead={t.subhead} photo="panel-install" photoClassName="aspect-[16/9]">
         <Button href="/technology/how-it-works/" size="lg">
           See how it works
         </Button>

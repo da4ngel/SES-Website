@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { FinalCta } from "@/components/home/FinalCta";
 import { SolutionSections } from "@/components/solutions/SolutionSections";
 import { getCaseStudy } from "@/content/caseStudies";
+import { Photo } from "@/components/ui/Photo";
 
 // Every solution page is generated at build time from content/solutions.ts.
 export const dynamicParams = false;
@@ -72,6 +73,11 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
             </Button>
           </div>
         </div>
+        {s.photo && (
+          <div className="container-page mt-14 md:mt-20">
+            <Photo name={s.photo} priority />
+          </div>
+        )}
       </section>
 
       <Section tone="alt">
