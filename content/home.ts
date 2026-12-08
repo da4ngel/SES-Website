@@ -36,10 +36,12 @@ export const solutionsSection = {
   cta: { label: "All solutions", href: "/solutions/" },
 };
 
+// Jax is SES's monitoring platform brand (portal: jax.saveenergysystems.com, which shows the Jax icon).
+// Keep public copy to what the portal itself shows: no internal architecture details.
 export const platformPeek = {
-  eyebrow: "The platform",
+  eyebrow: "Jax by SES",
   headline: "Every site, at a glance.",
-  subhead: "One dashboard for energy, comfort and equipment health.",
+  subhead: "Jax is the SES monitoring platform: one dashboard for energy, comfort and equipment health.",
   disclaimer: "Illustrative data",
   // Sample dashboard values: clearly labeled as illustrative on the page.
   // TODO: swap for real anonymized figures if SES can share them.

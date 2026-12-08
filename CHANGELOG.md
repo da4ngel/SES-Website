@@ -45,6 +45,18 @@ Run locally: `npm run dev` → http://localhost:3000 · Static build: `npm run b
 
 ---
 
+## 2026-12-08 · Jax named as the platform
+
+- **What:** the homepage platform section is now "Jax by SES" with the Jax app icon, and the subhead names Jax as the
+  SES monitoring platform. The Technology page's third pillar is "Jax, the platform". Public copy stays at what the
+  Jax portal itself shows (jax.saveenergysystems.com, which uses the Jax icon); no internal architecture details.
+- **Files:** `content/home.ts` (`platformPeek`), `components/home/PlatformPeek.tsx`, `content/technology.ts`,
+  `public/images/jax-icon.webp` (new).
+- **Still open:** whether the "Log in" link should move from dashboard.saveenergysystems.com to jax.saveenergysystems.com
+  (`content/site.ts`, `portalUrl`). Both are live today.
+
+---
+
 ## 2026-12-08 · Real photos + logo share image
 
 ### [Content] Photos from the SES team
@@ -346,7 +358,6 @@ and there was no scroll-linked opacity fade anywhere in the codebase (`Reveal.ts
 - [ ] Response times in form success messages ("one business day"): confirm.
 - [ ] **Forms backend:** replace `submitLead` in `components/forms/Form.tsx` (form id is sent: `contact` / `pilot` / `ses-pro`) — see the TODO(backend) comment there.
 - [ ] **GA4 Measurement ID:** set `NEXT_PUBLIC_GA_MEASUREMENT_ID` at build time (see `app/layout.tsx`, `lib/analytics.ts`). The consent banner already ships with it.
-- [ ] **Jax:** product brand mentioned by the team but not found on saveenergysystems.com or in this repo. Needs facts before it appears anywhere.
 - [ ] Real client + partner logo SVGs, case-study photos (one per client), a DLC product photo (see `public/images/README.md`). General site photos are done (`content/photos.ts`).
 - [ ] **Legal review** of `app/privacy/page.tsx`, `app/terms/page.tsx`, `app/cookies/page.tsx`, `app/accessibility/page.tsx` before launch — each has inline TODO comments for facts that need confirming (retention period, named sub-processors, governing-law jurisdiction).
 - [ ] **Content depth** (from the 2026-09-23 audit, not fabricated — needs real facts/copy):

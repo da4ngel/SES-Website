@@ -21,7 +21,7 @@ export const techOverview = {
   pillars: [
     { icon: "zones" as IconName, title: "The DLC", line: "Our patented controller manages peak demand on the units you already own." },
     { icon: "gauge" as IconName, title: "Sensors", line: "Temperature, occupancy, air quality and energy, read in real time." },
-    { icon: "remote" as IconName, title: "The platform", line: "One dashboard for every site, with AI fault detection built in." },
+    { icon: "remote" as IconName, title: "Jax, the platform", line: "One dashboard for every site, with AI fault detection built in." },
   ],
   integration: {
     headline: "Works with what you have.",
