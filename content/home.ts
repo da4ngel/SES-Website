@@ -3,8 +3,9 @@
  */
 
 export const hero = {
-  eyebrow: "Save Energy Systems",
-  headline: "Your HVAC, thinking ahead.",
+  // Official SES slogan + tagline, as used on saveenergysystems.com.
+  eyebrow: "AI-driven energy and facility management",
+  headline: "Be smart, take control.",
   subhead: "Save up to 30% on energy across every site you run.",
   primaryCta: { label: "Book a call", href: "/contact/#book" },
   secondaryCta: { label: "See how it works", href: "#how-it-works" },
