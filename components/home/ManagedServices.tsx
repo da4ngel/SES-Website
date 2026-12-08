@@ -3,6 +3,7 @@ import { Section } from "@/components/ui/Section";
 import { Heading } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { Photo } from "@/components/ui/Photo";
 
 /** "An extension of your team": the human side of SES (managed services / virtual FM). */
 export function ManagedServices() {
@@ -25,6 +26,10 @@ export function ManagedServices() {
           ))}
         </ul>
       </div>
+      {/* The people behind the service: a real SES technician photo grounds "an extension of your team". */}
+      <Reveal className="mt-14 md:mt-20">
+        <Photo name="rooftop-technician" />
+      </Reveal>
     </Section>
   );
 }

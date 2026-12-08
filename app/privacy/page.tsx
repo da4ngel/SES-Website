@@ -39,9 +39,9 @@ const sections = [
   },
   {
     title: "Sharing and sub-processors",
-    // TODO: name the actual vendors once the form backend and analytics are live
-    // (e.g. a form service, email provider, Google Analytics). Keep this current.
-    body: "We share form submissions with the internal SES team that follows up with you, and with any third-party service we use to process and store form submissions (not yet finalized — this section will name that service once it's live). We don't share your information with anyone else except as required by law.",
+    // Form service: Formspree (components/forms/Form.tsx, content/site.ts formEndpoint).
+    // Add Google Analytics here once NEXT_PUBLIC_GA_MEASUREMENT_ID is live. Keep this current.
+    body: "We share form submissions with the internal SES team that follows up with you, and with Formspree, the service that receives and delivers this website's form submissions to us. We don't share your information with anyone else except as required by law.",
   },
   {
     title: "How long we keep it",

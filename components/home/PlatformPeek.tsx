@@ -14,6 +14,16 @@ export function PlatformPeek() {
   return (
     <Section aria-labelledby="platform-title">
       <Reveal>
+        {/* Jax app icon, decorative: the eyebrow below names it */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/jax-icon.webp"
+          alt=""
+          width={64}
+          height={64}
+          loading="lazy"
+          className="mx-auto mb-5 size-16 rounded-[16px] shadow-[0_8px_24px_-8px_var(--accent-glow)]"
+        />
         <Heading
           id="platform-title"
           eyebrow={platformPeek.eyebrow}

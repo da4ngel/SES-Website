@@ -27,7 +27,7 @@ export default function AssetManagementPage() {
           ),
         }}
       />
-      <PageHero eyebrow={a.eyebrow} title={a.headline} subhead={a.subhead}>
+      <PageHero eyebrow={a.eyebrow} title={a.headline} subhead={a.subhead} photo="mechanical-room">
         <Button href="/solutions/smartpm/" size="lg" variant="secondary">
           See SmartPM
         </Button>

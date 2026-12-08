@@ -19,7 +19,13 @@ export default function AboutPage() {
   const a = site.address;
   return (
     <>
-      <PageHero eyebrow={about.eyebrow} title={about.headline} subhead={about.subhead} />
+      <PageHero
+        eyebrow={about.eyebrow}
+        title={about.headline}
+        subhead={about.subhead}
+        photo="electrical-closet"
+        photoClassName="aspect-[16/9] object-[50%_55%]"
+      />
 
       <Section tone="alt" aria-label="SES in numbers" className="pt-16! md:pt-20!">
         <StatTiles stats={scale} />
